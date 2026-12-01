@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rania Chaudhry | Portfolio</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="shortcut icon" href="favicon.png">
+<style>
+  :root {
+    --black: #0b0b0b;
+    --panel: #161616;
+    --pink: #ff4d8d;
+    --pink-soft: #ff8fb5;
+    --text: #f5f5f5;
+    --muted: #9a9a9a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--black);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: var(--pink); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(11,11,11,0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #222;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 6%;
+  }
+  nav .logo { color: var(--pink); font-weight: 700; letter-spacing: 1px; }
+  nav ul { list-style: none; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  nav ul a { color: var(--text); font-size: 0.95rem; }
+  nav ul a:hover { color: var(--pink); text-decoration: none; }
+
+  section { padding: 5rem 6%; max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.1; }
+  h2 { font-size: 2rem; margin-bottom: 2rem; color: var(--pink); }
+  h2 span { color: var(--text); }
+  .accent { color: var(--pink); }
+
+  /* ---------- Hero: full screen, content centered vertically ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    max-width: none;
+    padding: 4rem 6%;
+  }
+  .hero-top {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+    flex-wrap: wrap;
+  }
+  .hero-text { flex: 1; min-width: 280px; }
+  .hero p.tagline { color: var(--muted); font-size: 1.15rem; max-width: 600px; margin-top: 1rem; }
+  .hero-buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+  .profile-pic {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 30%;
+    border: 3px solid var(--pink);
+    box-shadow:
+      0 0 0 10px rgba(255,77,141,0.1),
+      0 0 40px rgba(255,77,141,0.3);
+    flex-shrink: 0;
+  }
+
+  .btn {
+    display: inline-block; padding: 0.75rem 1.6rem;
+    border: 2px solid var(--pink); border-radius: 6px;
+    color: var(--pink); font-weight: 600;
+    transition: background .2s, color .2s;
+  }
+  .btn:hover { background: var(--pink); color: var(--black); text-decoration: none; }
+  .btn-sm { padding: 0.45rem 0.9rem; font-size: 0.88rem; margin-top: 0.8rem; }
+
+  .about p { color: var(--muted); max-width: 700px; }
+
+  /* ---------- Skills with hover tooltip ---------- */
+  .skills { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .skill {
+    position: relative;
+    background: var(--panel); border: 1px solid #2a2a2a;
+    padding: 0.4rem 1rem; border-radius: 999px; font-size: 0.95rem;
+    cursor: default;
+    transition: border-color .2s, color .2s;
+  }
+  .skill:hover { border-color: var(--pink); color: var(--pink-soft); }
+  .tip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 240px;
+    background: var(--pink);
+    color: var(--black);
+    padding: 0.5rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    white-space: normal;
+    z-index: 20;
+    box-shadow: 0 6px 18px rgba(255,77,141,0.35);
+  }
+  .tip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--pink);
+  }
+  .skill:hover .tip { display: block; }
+
+  /* ---------- Experience & Education ---------- */
+  .timeline {
+    display: grid; gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .info-card {
+    background: var(--panel);
+    border: 1px solid #242424;
+    border-left: 4px solid var(--pink);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+  .info-card .period { color: var(--pink); font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; }
+  .info-card h3 { margin: 0.4rem 0 0.3rem; font-size: 1.15rem; }
+  .info-card .org { color: var(--pink-soft); font-size: 0.95rem; margin-bottom: 0.6rem; }
+  .info-card p { color: var(--muted); font-size: 0.95rem; }
+  .info-card .btn-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.2rem; }
+
+  /* ---------- Certifications ---------- */
+  .cert-grid {
+    display: grid; gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  }
+  .cert {
+    background: var(--panel);
+    border: 1px solid #242424;
+    border-radius: 10px;
+    padding: 1.1rem;
+    text-align: center;
+    transition: border-color .2s, transform .2s;
+  }
+  .cert:hover { border-color: var(--pink); transform: translateY(-3px); }
+  .cert .issuer { color: var(--pink); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+  .cert h3 { font-size: 0.98rem; margin: 0.4rem 0; }
+  .cert p { color: var(--muted); font-size: 0.82rem; }
+
+  /* ---------- Projects (wider section and cards) ---------- */
+  #projects { max-width: 1200px; }
+  .projects-grid {
+    display: grid; gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid #242424;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex; flex-direction: column;
+    transition: transform .2s, border-color .2s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--pink); }
+  .card .project-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    background: #0f0f0f;
+    border-radius: 8px;
+    border: 1px solid #2a2a2a;
+    margin-bottom: 1rem;
+  }
+  .card .tag { color: var(--pink); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+  .card h3 { margin: 0.4rem 0 0.6rem; font-size: 1.2rem; }
+  .card p { color: var(--muted); font-size: 0.95rem; flex-grow: 1; }
+  .card .stack { margin-top: 1rem; font-size: 0.85rem; color: var(--pink-soft); }
+  .card .links { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .card .links a {
+    padding: 0.45rem 0.9rem; border: 1.5px solid var(--pink);
+    border-radius: 6px; font-size: 0.88rem; font-weight: 600;
+  }
+  .card .links a:hover { background: var(--pink); color: var(--black); text-decoration: none; }
+
+  /* ---------- Contact ---------- */
+  .contact-intro {
+    color: var(--muted);
+    max-width: 700px;
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+  }
+  .social-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .social-btn {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 70px; padding: 1rem;
+    border: 2px solid var(--pink); border-radius: 10px;
+    background: var(--panel); color: var(--pink);
+    font-weight: 600; font-size: 1.05rem; text-align: center;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+  }
+  .social-btn:hover {
+    background: var(--pink); color: var(--black);
+    text-decoration: none; transform: translateY(-3px);
+  }
+
+  footer {
+    text-align: center; color: var(--muted); font-size: 0.85rem;
+    padding: 2rem; border-top: 1px solid #222;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .profile-pic { width: 240px; height: 240px; }
+    .hero-top { gap: 2.5rem; }
+  }
+  @media (max-width: 800px) {
+    .social-buttons { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    nav { flex-direction: column; gap: 0.8rem; }
+    section { padding: 3.5rem 6%; }
+    .hero { padding: 2.5rem 6%; }
+  }
+  @media (max-width: 480px) {
+    .social-buttons { grid-template-columns: 1fr; }
+    .profile-pic { width: 200px; height: 200px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">RANIA CHAUDHRY</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-top">
+    <div class="hero-text">
+      <p class="accent">Hi, I'm</p>
+      <h1>Rania Chaudhry</h1>
+      <p class="tagline">Full Stack Developer & AI Engineer. I build clean, useful web apps and data-driven projects.</p>
+      <div class="hero-buttons">
+        <a class="btn" href="#projects">View My Work</a>
+        <a class="btn" href="cv.pdf" download>Download CV</a>
+      </div>
+    </div>
+    <img class="profile-pic" src="profile_image.jpeg" alt="Rania Chaudhry">
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>About <span>Me</span></h2>
+  <p>
+I'm an AI Engineer and Full-Stack Developer focused on building intelligent, practical, and user-focused digital solutions.
+
+My work includes Artificial Intelligence, Machine Learning, Generative AI, RAG systems, AI Agents, and Web Development.
+
+I build AI-powered applications, intelligent systems, and modern web experiences that address real-world problems.
+
+I'm continuously expanding my technical expertise and transforming ideas into functional projects.
+
+My goal is to build technology that creates a meaningful impact.
+  </p>
+</section>
+
+<section id="skills">
+  <h2>What I <span>Work With</span></h2>
+  <div class="skills">
+    <span class="skill">HTML<span class="tip">Markup language used to structure web pages.</span></span>
+    <span class="skill">CSS<span class="tip">Stylesheet language used to design and lay out web pages.</span></span>
+    <span class="skill">JavaScript<span class="tip">Programming language that makes web pages interactive.</span></span>
+    <span class="skill">Python<span class="tip">General-purpose programming language, widely used in data science and AI.</span></span>
+    <span class="skill">TensorFlow<span class="tip">Open-source library by Google for building and training machine learning and deep learning models.</span></span>
+    <span class="skill">PyTorch<span class="tip">Deep learning framework known for flexible model building and research.</span></span>
+    <span class="skill">Machine Learning<span class="tip">Algorithms that learn patterns from data to make predictions without being explicitly programmed.</span></span>
+    <span class="skill">Deep Learning<span class="tip">Neural networks with multiple layers that learn complex patterns from data, such as images, audio and text.</span></span>
+    <span class="skill">Pandas<span class="tip">Python library for data manipulation and analysis using tables (DataFrames).</span></span>
+    <span class="skill">NumPy<span class="tip">Python library for fast numerical computing with arrays and matrices.</span></span>
+    <span class="skill">Scikit-learn<span class="tip">Python library with tools for classification, regression, clustering and model evaluation.</span></span>
+    <span class="skill">Matplotlib<span class="tip">Python library for creating charts and plots to visualize data.</span></span>
+    <span class="skill">Seaborn<span class="tip">Python library built on Matplotlib that makes statistical charts look clean and easy to create.</span></span>
+    <span class="skill">Jupyter Notebook<span class="tip">Interactive notebook environment for writing code, analysis and notes in one place.</span></span>
+    <span class="skill">Random Forest<span class="tip">Ensemble ML algorithm that combines many decision trees for accurate classification and regression.</span></span>
+    <span class="skill">XGBoost<span class="tip">Fast and powerful gradient boosting library, widely used for structured data and competitions.</span></span>
+    <span class="skill">FastAPI<span class="tip">Modern Python framework for building fast APIs to serve machine learning models and backends.</span></span>
+    <span class="skill">CI/CD<span class="tip">Automating code testing, building and deployment every time changes are pushed.</span></span>
+    <span class="skill">Docker<span class="tip">Tool for packaging applications and their dependencies into containers that run anywhere.</span></span>
+    <span class="skill">Git &amp; GitHub<span class="tip">Git is for version control of code, and GitHub is the platform for hosting and sharing it.</span></span>
+    <span class="skill">LLMs (GPT / Claude)<span class="tip">Working with large language models such as GPT and Claude to build AI-powered features.</span></span>
+    <span class="skill">LangChain<span class="tip">Framework for building applications powered by language models, with chains, tools and memory.</span></span>
+    <span class="skill">Text-to-Speech<span class="tip">Convert text to natural speech using AI models.</span></span>
+    <span class="skill">Video Creation<span class="tip">Create videos using AI models.</span></span>
+    <span class="skill">RAG Pipeline<span class="tip">Retrieval-Augmented Generation: the model answers using relevant documents retrieved from your own data.</span></span>
+    <span class="skill">Agentic AI<span class="tip">AI agents that plan steps, use tools and complete multi-step tasks on their own.</span></span>
+    <span class="skill">Vector Database<span class="tip">Database that stores embeddings and finds the most similar content quickly.</span></span>
+    <span class="skill">Text Classification<span class="tip">Assigning text into categories, such as sentiment, spam or topic detection.</span></span>
+    <span class="skill">Image Classification<span class="tip">Identifying what is in an image and assigning it to a category.</span></span>
+    <span class="skill">LLM Fine-Tuning<span class="tip">Customized pre-trained language models adapted for a specific task using your own data.</span></span>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>My <span>Experience</span></h2>
+  <div class="timeline">
+    <article class="info-card">
+      <div class="period">1st October - 30th October</div>
+      <h3>ML INTERN</h3>
+      <div class="org">CODE ALPHA</div>
+      <p>Completed one-month remote virtual internship at CodeAlpha, an India-based company. Worked on Machine Learning projects, gaining practical experience in model development, data preprocessing, and implementation. Pushed completed project work to GitHub.</p>
+      <div class="btn-row">
+        <a class="btn btn-sm" href="certificate.pdf" target="_blank" rel="noopener noreferrer">View Certificate</a>
+        <a class="btn btn-sm" href="lor.pdf" target="_blank" rel="noopener noreferrer">View LOR</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="education">
+  <h2>My <span>Education</span></h2>
+  <div class="timeline">
+    <article class="info-card">
+      <div class="period">2020 - 2022</div>
+      <h3>Matric</h3>
+      <div class="org">FG MINWALA GIRLS PUBLIC SCHOOL KARACHI CANTT</div>
+      <p>Completed matriculation with an A Grade from Federal Board (FBISE), studying Biology as a major science subject. Served as a Class Proctor, taking responsibility for classroom coordination, discipline, and supporting teachers in daily class activities.</p>
+    </article>
+    <article class="info-card">
+      <div class="period">2022 - 2024</div>
+      <h3>Intermediate</h3>
+      <div class="org">FG GIRLS INTER COLLEGE KARACHI CANTT</div>
+      <p>Completed Intermediate (FSc) with an A+ Grade from the Federal Board of Intermediate and Secondary Education (FBISE), with a focus on Pre-Medical studies.</p>
+    </article>
+  </div>
+</section>
+
+<section id="certifications">
+  <h2>My <span>Certifications</span></h2>
+  <div class="cert-grid">
+    <div class="cert">
+      <div class="issuer">NED UNIVERSITY IN COLLABORATION WITH PITP</div>
+      <h3>FULL STACK WEB DEVELOPMENT</h3>
+      <p>2026</p>
+      <a class="btn btn-sm" href="cert1.pdf" target="_blank" rel="noopener noreferrer">View Certificate</a>
+    </div>
+    <div class="cert">
+      <div class="issuer">DIGISKILLS.PK IN COLLABORATION WITH VU AND IGNITE</div>
+      <h3>FREELANCING</h3>
+      <p>2025</p>
+      <a class="btn btn-sm" href="cert2.png" target="_blank" rel="noopener noreferrer">View Certificate</a>
+    </div>
+    <div class="cert">
+      <div class="issuer">ASPIRE LEADERS PROGRAM (FOUNDED BY HARVARD BUSINESS SCHOOL FACULTY)</div>
+      <h3>ASPIRE LEADERSHIP</h3>
+      <p>2026</p>
+      <a class="btn btn-sm" href="cert3.pdf" target="_blank" rel="noopener noreferrer">View Certificate</a>
+    </div>
+    <div class="cert">
+      <div class="issuer">CISCO NETWORKING ACADEMY</div>
+      <h3>INTRODUCTION TO MODERN AI</h3>
+      <p>2026</p>
+      <a class="btn btn-sm" href="cert4.png" target="_blank" rel="noopener noreferrer">View Certificate</a>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>My <span>Projects</span></h2>
+  <div class="projects-grid" id="projects-grid"></div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Let's <span>Build Together</span></h2>
+  <p class="contact-intro">Have an idea, a project, or an opportunity in mind? I would love to hear about it. Reach out through any of the platforms below and let's talk about how we can create something meaningful together.</p>
+  <div class="social-buttons">
+    <a class="social-btn" href="mailto:chaudhryrania127@gmail.com">Email Me</a>
+    <a class="social-btn" href="https://www.youtube.com/@RANIACHAUDHRY-5" target="_blank" rel="noopener noreferrer">YouTube</a>
+    <a class="social-btn" href="https://www.facebook.com/profile.php?id=61596164023350" target="_blank" rel="noopener noreferrer">Facebook</a>
+    <a class="social-btn" href="https://www.linkedin.com/in/rania-chaudhry-8a8552377/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a class="social-btn" href="https://www.instagram.com/auroroid/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a class="social-btn" href="https://github.com/RaniaChaudhry511" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="social-btn" href="https://x.com/auroroid" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+  </div>
+</section>
+
+<footer>
+  &copy; <span id="year"></span> Rania Chaudhry. All rights reserved.
+</footer>
+
+<script>
+  /* =========================================================
+     EDIT YOUR PROJECTS HERE
+     - To ADD a project: copy one { ... } block and paste it at the end.
+     - To REMOVE a project: delete its { ... } block.
+     - To UPDATE a project: change the text inside its quotes.
+     - "image": project screenshot file name, e.g. "project1.png"
+                (put the file in the same folder as index.html). Leave "" for no image.
+     - "demo": Live Demo link. Leave it "" if the project is not deployed.
+     - "github": GitHub link. Leave it "" if there is none.
+     ========================================================= */
+  const projects = [
+    {
+      title: "AI AND DATASCIENCE RAG BOOK",
+      category: "RAG SYSTEM PROJECT",
+      description: "I built an AI & Data Science book that you can read online and ask questions to. The book covers 10 modules, from Python basics to ML, deep learning, MLOps, generative AI and agentic AI, in both English and Roman Urdu. There is a chatbot inside the book. It uses RAG: the question is searched against the book's content (Gemini embeddings + Qdrant), and the answer is generated only from the matching sections, with links to the chapters it used. If the book does not cover a question, it says No instead of guessing.",
+      stack: "Docusaurus, FastAPI, Gemini, Qdrant, deployed on Vercel.",
+      image: "RAG BOOK.png",
+      demo: "https://ragbook-ai-and-ds.vercel.app/",
+      github: "https://github.com/RaniaChaudhry511/RAGBOOK-AI-AND-DS"
+    },
+    {
+      title: "AI MEDICAL ASSISTANT",
+      category: "ML AND DL HYBRID PROJECT",
+      description: "Developed an AI-powered Medical Assistant that uses Machine Learning and Deep Learning to support disease prediction and skin disease classification. Key Features: Disease prediction using a Random Forest model. Skin disease classification using MobileNetV2. Text-based disease prediction. Trained on large medical datasets. This project helped me gain practical experience in building and working with AI/ML models for healthcare applications.",
+      stack: "Python, Scikit-learn, TensorFlow/Keras, Random Forest, MobileNetV2.",
+      image: "MEDICAL ASSISTANT.png",
+      github: "https://github.com/RaniaChaudhry511/ai-medical-assistant"
+    },
+    {
+      title: "AI TRAVEL AGENT",
+      category: "AGENTIC AI PROJECT",
+      description: "An AI travel planning web app. The agent first asks about the trip (destination, days, travel month, who is travelling, budget, interests) and only then builds a day-by-day itinerary with a cost breakdown, restaurant suggestions, and visa notes for Pakistani passport holders. Note: prices and visa details are estimates and should be verified. The live demo runs on a free Gemini quota, so it may occasionally show a 'quota finished' message.",
+      stack: "Built with Python, FastAPI, the OpenAI Agents SDK and the Gemini API. The agent uses tools for weather, currency conversion (PKR/USD), budget calculation and web search. The frontend is plain HTML, CSS and JavaScript with Markdown-rendered replies and PDF export of the plan. Deployed on Vercel.",
+      image: "TRAVEL AGENT.png",
+      demo: "https://ai-travel-planar.vercel.app/",
+      github: "https://github.com/RaniaChaudhry511/AI-Travel-Planar"
+    },
+    {
+      title: "CREDIT CARD CHURN PREDICTION",
+      category: "MACHINE LEARNING PROJECT",
+      description: "A web app that predicts whether a credit card customer is likely to leave the bank. Built with a Random Forest model trained on the BankChurners dataset (10,127 customers), achieving 95.4% accuracy and 0.98 AUC. The backend uses Flask and the frontend is a responsive form with explanations for each input. Deployed on Vercel.",
+      stack: "Python, scikit-learn, Flask, HTML, CSS, JavaScript, Vercel",
+      image: "CREDIT CARD.png",
+      demo: "https://churn-prediction-app-ten.vercel.app/",
+      github: "https://github.com/RaniaChaudhry511/churn-prediction-app"
+    },
+    {
+      title: "PLANT DISEASE DETECTION WEB APP",
+      category: "DEEP LEARNING PROJECT",
+      description: "Built a plant disease classifier that identifies 38 crop disease and healthy-leaf classes across 14 plants. The model is a fine-tuned MobileNetV2 trained on the PlantVillage dataset (about 70,000 training images) in Kaggle using a T4 GPU, reaching 99.87% validation accuracy. I chose a lightweight architecture and exported it to ONNX so it runs directly in the browser, which lets the app be deployed for free on Vercel with no backend. The app includes a bilingual (English/Urdu) interface, top-3 predictions, and a low-confidence warning. Its limitation is domain shift: the model performs best on clear, single-leaf photos, and accuracy can drop on real field photos, which I documented in the app and tested with real and AI-generated images.",
+      stack: "PyTorch, ONNX, ONNX Runtime Web, JavaScript, HTML/CSS, Kaggle, Vercel",
+      image: "PLANT DISEASE.png",
+      demo: "https://plant-disease-app-two.vercel.app/",
+      github: "https://github.com/RaniaChaudhry511/plant-disease-app"
+    },
+    {
+      title: "UNIVERSITY ADMISSION CHATBOT",
+      category: "NATURAL LANGUAGE PROCESSING PROJECT",
+      description: "An AI-powered admissions assistant with a floating chat widget that answers university questions from a demo knowledge base. The backend is built with FastAPI and Uvicorn and runs the Qwen2.5-0.5B-Instruct language model locally on CPU with PyTorch. The frontend uses HTML, CSS, and vanilla JavaScript. Users can start and continue conversations, and the backend provides REST endpoints for health checks, conversation management, and chat.",
+      stack: "Python, FastAPI, Uvicorn, PyTorch, Hugging Face Transformers, Qwen2.5, HTML, CSS, JavaScript",
+      image: "UNI ASSISTANT.png",
+      github: "https://github.com/RaniaChaudhry511/university-admission-assistant"
+    },
+    {
+      title: "AI CONTENT ASSISTANT",
+      category: "AGENTIC AI PROJECT",
+      description: "A multi-agent assistant that routes each request to the right specialist. A router agent reads the request and hands it off to one of three agents: Writer (drafts emails, posts, articles), Reviewer (checks existing text and gives feedback), or Researcher (explains a topic with key points). Every reply shows which agent answered, and the answer streams in as it is written. Limitations: the Researcher has no web search, and the demo runs on a free instance, so the first request after inactivity can take up to a minute.",
+      stack: "Built with the OpenAI Agents SDK (agents and handoffs), Gemini as the model through its OpenAI-compatible API, and Chainlit for the chat interface. Deployed on Render. It shows a clear message if the free API quota is reached.",
+      image: "CONTENT ASSISTANT.png",
+      demo: "https://multiagent-chainlit.onrender.com/",
+      github: "https://github.com/RaniaChaudhry511/MultiAgent-chainlit"
+    }
+  ];
+
+  /* ---------- Rendering (no need to edit below) ---------- */
+  const grid = document.getElementById("projects-grid");
+
+  projects.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const links = [];
+    if (p.demo) links.push(`<a href="${p.demo}" target="_blank" rel="noopener noreferrer">Live Demo</a>`);
+    if (p.github) links.push(`<a href="${p.github}" target="_blank" rel="noopener noreferrer">View GitHub</a>`);
+
+    const img = p.image ? `<img class="project-img" src="${p.image}" alt="${p.title}">` : "";
+
+    card.innerHTML = `
+      ${img}
+      <span class="tag">${p.category}</span>
+      <h3>${p.title}</h3>
+      <p>${p.description}</p>
+      <div class="stack">${p.stack}</div>
+      <div class="links">${links.join("")}</div>
+    `;
+    grid.appendChild(card);
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
