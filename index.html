@@ -88,7 +88,7 @@
     transition: background .2s, color .2s;
   }
   .btn:hover { background: var(--pink); color: var(--black); text-decoration: none; }
-  .btn-sm { padding: 0.45rem 0.9rem; font-size: 0.88rem; margin-top: 0.8rem; }
+  .btn-sm { display: inline-block; padding: 0.45rem 0.9rem; font-size: 0.88rem; margin: 0.8rem 0.4rem 0 0; }
 
   .about p { color: var(--muted); max-width: 700px; }
 
@@ -388,6 +388,7 @@ My goal is to build technology that creates a meaningful impact.
       <h3>ASPIRE LEADERSHIP</h3>
       <p>2026</p>
       <a class="btn btn-sm" href="cert3.pdf" target="_blank" rel="noopener noreferrer">View Certificate</a>
+      <a class="btn btn-sm" href="cert5.pdf" target="_blank" rel="noopener noreferrer">View Acknowledgement</a>
     </div>
     <div class="cert">
       <div class="issuer">CISCO NETWORKING ACADEMY</div>
@@ -411,7 +412,6 @@ My goal is to build technology that creates a meaningful impact.
     <a class="social-btn" href="https://www.youtube.com/@RANIACHAUDHRY-5" target="_blank" rel="noopener noreferrer">YouTube</a>
     <a class="social-btn" href="https://www.facebook.com/profile.php?id=61596164023350" target="_blank" rel="noopener noreferrer">Facebook</a>
     <a class="social-btn" href="https://www.linkedin.com/in/rania-chaudhry-8a8552377/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a class="social-btn" href="https://www.instagram.com/auroroid/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <a class="social-btn" href="https://github.com/RaniaChaudhry511" target="_blank" rel="noopener noreferrer">GitHub</a>
     <a class="social-btn" href="https://x.com/auroroid" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
   </div>
@@ -456,7 +456,7 @@ My goal is to build technology that creates a meaningful impact.
       description: "An AI travel planning web app. The agent first asks about the trip (destination, days, travel month, who is travelling, budget, interests) and only then builds a day-by-day itinerary with a cost breakdown, restaurant suggestions, and visa notes for Pakistani passport holders. Note: prices and visa details are estimates and should be verified. The live demo runs on a free Gemini quota, so it may occasionally show a 'quota finished' message.",
       stack: "Built with Python, FastAPI, the OpenAI Agents SDK and the Gemini API. The agent uses tools for weather, currency conversion (PKR/USD), budget calculation and web search. The frontend is plain HTML, CSS and JavaScript with Markdown-rendered replies and PDF export of the plan. Deployed on Vercel.",
       image: "TRAVEL AGENT.png",
-      demo: "https://ai-travel-planar.vercel.app/",
+      demo: "https://ai-travel-planar-9np2t6ych-rc-3898.vercel.app/",
       github: "https://github.com/RaniaChaudhry511/AI-Travel-Planar"
     },
     {
@@ -493,6 +493,24 @@ My goal is to build technology that creates a meaningful impact.
       image: "CONTENT ASSISTANT.png",
       demo: "https://multiagent-chainlit.onrender.com/",
       github: "https://github.com/RaniaChaudhry511/MultiAgent-chainlit"
+    },
+    {
+      title: "EMAIL CLASSIFIER AS SPAM OR HAM",
+      category: "PREDICTIVE AI",
+      description: "Built an end-to-end email spam classifier that detects whether an email is spam or not. Trained and compared Naive Bayes, Logistic Regression and Linear SVM models using TF-IDF features and cross-validation, and selected the best one based on F1-score. The final LinearSVC model achieved 99.3% accuracy and 0.98 spam F1-score on the test set. Deployed as a Flask web app on Render with a responsive, user-friendly interface.",
+      stack: "Python, Scikit-learn, Flask, TF-IDF, NLP, Machine Learning, Model Deployment, Render",
+      image: "EMAIL.png",
+      demo: "https://email-classifier-1-7nds.onrender.com/",
+      github: "https://github.com/RaniaChaudhry511/email-classifier"
+    },
+    {
+      title: "INTERVIEW QUESTIONS GENERATOR",
+      category: "AI / DATA SCIENCE PROJECT",
+      description: "An AI-powered web app that generates tailored technical and behavioral interview questions from a candidate's resume and a job description. Built with FastAPI and Google Gemini, with a custom responsive frontend, API key guide, and server-side validation that ensures every result contains exactly 8 questions. Deployed on Render.",
+      stack: "Python, FastAPI, Google Gemini API, HTML/CSS/JavaScript, Render",
+      image: "INTERVIEW.png",
+      demo: "https://interview-questions-1-rj56.onrender.com/",
+      github: "https://github.com/RaniaChaudhry511/interview-questions"
     }
   ];
 
